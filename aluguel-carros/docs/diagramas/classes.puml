@@ -1,0 +1,67 @@
+@startuml classes
+skinparam classAttributeIconSize 0
+hide empty members
+
+abstract class Usuario {
+  - id : Long
+  - login : String
+  - senha : String
+  - nome : String
+  - endereco : String
+  + {abstract} getPerfil() : Perfil
+}
+
+class Cliente {
+  - rg : String
+  - cpf : String
+  - profissao : String
+  + setRendimentos(lista : List<Rendimento>)
+}
+
+class Rendimento {
+  - entidadeEmpregadora : String
+  - valor : BigDecimal
+}
+
+class Agente {
+  - cnpj : String
+  - tipo : TipoAgente
+  + isBanco() : boolean
+}
+
+class Automovel {
+  - matricula : String
+  - ano : Integer
+  - marca : String
+  - modelo : String
+  - placa : String
+  + getTipoProprietario() : TipoProprietario
+}
+
+class Pedido {
+  - dataInicio : LocalDate
+  - dataFim : LocalDate
+  - status : StatusPedido
+  - parecer : String
+  + avaliar(agente, aprovado, parecer)
+  + cancelar()
+}
+
+class Contrato {
+  - dataAssinatura : LocalDate
+  + isCredito() : boolean
+}
+
+enum TipoAgente { EMPRESA\nBANCO }
+enum StatusPedido { PENDENTE\nAPROVADO\nREPROVADO\nCANCELADO }
+enum TipoProprietario { CLIENTE\nEMPRESA\nBANCO }
+
+Usuario <|-- Cliente
+Usuario <|-- Agente
+Cliente "1" *-- "0..3" Rendimento
+Usuario "1" -- "0..*" Automovel : proprietário
+Cliente "1" -- "0..*" Pedido : faz
+Pedido "0..*" --> "1" Automovel
+Pedido "1" -- "0..1" Contrato : gera
+Contrato "0..*" --> "0..1" Agente : banco (crédito)
+@enduml
