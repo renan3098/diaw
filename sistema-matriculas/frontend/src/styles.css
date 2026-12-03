@@ -1,0 +1,68 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f4f6fa;
+  color: #222;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+button.secundario { background: white; color: #2563eb; }
+button.perigo { background: white; color: #c62828; border-color: #e5a5a5; }
+
+input, select {
+  font: inherit;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+label { display: block; font-size: 14px; }
+label input { margin-top: 4px; }
+
+.erro { color: #c62828; background: #fdecec; padding: 8px; border-radius: 6px; }
+.aviso { color: #1b5e20; background: #e8f5e9; padding: 8px; border-radius: 6px; }
+
+/* Topo */
+.topo { display: flex; align-items: center; gap: 20px; background: white; padding: 12px 24px; border-bottom: 1px solid #ddd; }
+.topo nav { display: flex; gap: 12px; flex: 1; }
+.topo nav a { color: #444; text-decoration: none; }
+.topo nav a.active { color: #2563eb; font-weight: bold; }
+
+.conteudo { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+.estreito { max-width: 500px; }
+
+.cartao { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.formulario { display: flex; flex-direction: column; gap: 10px; }
+.linha { display: flex; gap: 8px; align-items: center; }
+
+/* Login e cadastro */
+.pagina-login { min-height: 100vh; display: flex; justify-content: center; align-items: center; background: #2563eb; }
+.pagina-login .cartao { width: 380px; }
+
+/* Tabelas */
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; }
+th { background: #f0f2f5; font-size: 14px; }
+.acoes { display: flex; gap: 6px; }
+
+/* Status do pedido */
+.status { padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: bold; }
+.PENDENTE { background: #fff3cd; color: #8a6d00; }
+.APROVADO { background: #d4edda; color: #1b5e20; }
+.REPROVADO { background: #f8d7da; color: #c62828; }
+.CANCELADO { background: #e2e3e5; color: #555; }
+
+.ATIVA { background: #d4edda; color: #1b5e20; }
+.ABERTA { background: #fff3cd; color: #8a6d00; }
+.CANCELADA { background: #f8d7da; color: #c62828; }
+h3 { margin-top: 28px; }

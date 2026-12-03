@@ -1,0 +1,76 @@
+@startuml classes
+skinparam classAttributeIconSize 0
+hide empty members
+
+abstract class Usuario {
+  - id : String
+  - login : String
+  - senha : String
+  - nome : String
+  + {abstract} getPerfil() : Perfil
+}
+class Aluno
+class Professor
+class Secretaria
+
+class Curso {
+  - id : String
+  - nome : String
+  - creditos : int
+}
+
+class Disciplina {
+  + {static} MAXIMO_ALUNOS : int = 60
+  + {static} MINIMO_ALUNOS : int = 3
+  - id : String
+  - nome : String
+  - valor : BigDecimal
+  - status : StatusDisciplina
+  + aceitaMatricula(inscritos : long) : boolean
+  + encerrarPeriodo(inscritos : long)
+  + reabrir()
+}
+
+class Matricula {
+  + {static} MAXIMO_OBRIGATORIAS : int = 4
+  + {static} MAXIMO_OPTATIVAS : int = 2
+  - id : String
+  - semestre : String
+  - tipo : TipoMatricula
+  - data : LocalDateTime
+  + {static} limite(tipo) : int
+}
+
+class PeriodoMatricula {
+  - semestre : String
+  - aberto : boolean
+}
+
+class Cobranca {
+  - semestre : String
+  - quantidadeDisciplinas : int
+  - valorTotal : BigDecimal
+  - notificadoEm : LocalDateTime
+}
+
+class CobrancaService <<stub do sistema de cobranças>> {
+  + notificar(alunoId, alunoNome, semestre)
+  + notificarTodos(semestre)
+}
+
+enum Perfil { ALUNO\nPROFESSOR\nSECRETARIA }
+enum TipoMatricula { OBRIGATORIA\nOPTATIVA }
+enum StatusDisciplina { ABERTA\nATIVA\nCANCELADA }
+
+Usuario <|-- Aluno
+Usuario <|-- Professor
+Usuario <|-- Secretaria
+
+Curso "1" o-- "0..*" Disciplina : é constituído por
+Aluno "0..*" --> "1" Curso
+Disciplina "0..*" --> "1" Professor : leciona
+Aluno "1" -- "0..6" Matricula : por semestre
+Matricula "0..60" --> "1" Disciplina
+Aluno "1" -- "0..*" Cobranca
+CobrancaService ..> Cobranca : registra
+@enduml

@@ -1,0 +1,39 @@
+@startuml casos-de-uso
+left to right direction
+
+actor Aluno
+actor Professor
+actor Secretaria
+actor "Sistema de Cobranças" as Cobrancas <<sistema>>
+
+rectangle "Sistema de Matrículas" {
+  usecase "Fazer login" as UC1
+  usecase "Matricular-se em disciplina\n(4 obrigatórias + 2 optativas)" as UC2
+  usecase "Cancelar matrícula" as UC3
+  usecase "Consultar alunos da disciplina" as UC4
+  usecase "Gerenciar cursos" as UC5
+  usecase "Gerenciar disciplinas" as UC6
+  usecase "Gerenciar alunos e professores" as UC7
+  usecase "Abrir período de matrículas" as UC8
+  usecase "Encerrar período de matrículas\n(ativa ou cancela disciplinas)" as UC9
+  usecase "Notificar cobrança" as UC10
+}
+
+Aluno --> UC1
+Aluno --> UC2
+Aluno --> UC3
+Professor --> UC1
+Professor --> UC4
+Secretaria --> UC1
+Secretaria --> UC4
+Secretaria --> UC5
+Secretaria --> UC6
+Secretaria --> UC7
+Secretaria --> UC8
+Secretaria --> UC9
+
+UC2 ..> UC10 : <<include>>
+UC3 ..> UC10 : <<include>>
+UC9 ..> UC10 : <<include>>
+UC10 --> Cobrancas
+@enduml

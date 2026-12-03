@@ -1,0 +1,32 @@
+@startuml pacotes
+package "frontend (React + Vite)" {
+  package pages
+  package components
+  pages ..> components
+}
+
+package "backend (Spring Boot - MVC)" {
+  package controller
+  package service
+  package repository
+  package model
+  package dto
+  package config
+  package exception
+
+  controller ..> service
+  controller ..> dto
+  service ..> repository
+  service ..> model
+  repository ..> model
+  config ..> repository
+  service ..> exception
+}
+
+database "MongoDB Atlas" as db
+node "Sistema de Cobranças" as cobrancas
+
+pages ..> controller : HTTP / JSON
+repository ..> db
+service ..> cobrancas : notificação (stub)
+@enduml
